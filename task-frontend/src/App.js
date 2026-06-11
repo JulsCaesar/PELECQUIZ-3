@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
+// Define the API URL using environment variables
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+
 function App() {
   const [tasks, setTasks] = useState([]);
   const [newTaskTitle, setNewTaskTitle] = useState('');
@@ -14,7 +17,7 @@ function App() {
 
   // Fetch Tasks
   useEffect(() => {
-    fetch('http://localhost:8000/api/tasks/')
+    fetch(`${API_URL}/api/tasks/`)
       .then((response) => response.json())
       .then((data) => setTasks(data))
       .catch((error) => console.error('Error fetching tasks:', error));
@@ -24,7 +27,7 @@ function App() {
   const handleAddTask = () => {
     if (!newTaskTitle.trim()) return;
 
-    fetch('http://localhost:8000/api/tasks/', {
+    fetch(`${API_URL}/api/tasks/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title: newTaskTitle, is_completed: false }),
@@ -53,7 +56,7 @@ function App() {
     if (selectedTaskIds.length === 0) return;
 
     const updatePromises = selectedTaskIds.map(taskId => {
-      return fetch(`http://localhost:8000/api/tasks/${taskId}/`, {
+      return fetch(`${API_URL}/api/tasks/${taskId}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ is_completed: true }),

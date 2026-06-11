@@ -123,4 +123,5 @@ STATIC_URL = 'static/'
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
+    "https://your-app-name.vercel.app",
 ]
